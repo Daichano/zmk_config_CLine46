@@ -74,7 +74,7 @@
         <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>;
 
     scroller {
-        layers = <6>;
+        layers = <3 4>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
             <&zip_xy_to_scroll_mapper>,
@@ -83,7 +83,7 @@
     };
 
     speed_boost {
-        layers = <7>;
+        layers = <5>;
         input-processors =
             <&mouse_runtime_input_processor>,
             <&zip_xy_scaler 3 1>,
