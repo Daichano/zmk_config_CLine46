@@ -91,17 +91,6 @@
             key-positions = <19 20 21>;  // J+K+L 押さえている間ボールでスクロール
             layers = <0>;
         };
-
-        escape_game {
-            bindings = <&kp ESC>;
-            key-positions = <12 24>;  // ゲーム層: Ctrl+Shift で Esc
-            layers = <5>;
-        };
-
-        toggle_game_layer {
-            bindings = <&to 5>;
-            key-positions = <12 24 40>;  // Ctrl+Shift+Space でゲーム層へ
-        };
     };
 
     behaviors {
@@ -247,9 +236,9 @@
         // 3: arrows + ball scroll (hold - or J+K+L)
         layer3 {
             bindings = <
-&none         &none         &none         &none         &none         &none         &none         &none         &kp UP        &none         &bootloader   &none
+&none         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &none         &none         &kp UP        &none         &bootloader   &none
 &none         &mo 4         &kp LGUI      &kp LALT      &kp LSHIFT    &kp LCTRL     &none         &kp LEFT      &kp DOWN      &kp RIGHT     &none         &none
-&none         &none         &none         &none         &none         &none         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &none
+&none         &none         &none         &none         &none         &none         &none         &none         &none         &none         &none         &none
 &none         &none         &none         &trans        &kp DEL       &none         &trans        &trans        &none         &none
             >;
         };
@@ -261,16 +250,6 @@
 &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans
 &trans          &trans          &trans          &trans          &trans          &trans          &bootloader     &trans          &trans          &trans          &trans          &trans
 &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans
-            >;
-        };
-
-        // 5: game (Ctrl+Shift+Space で入る、右親指で戻る)
-        game {
-            bindings = <
-&none       &kp Q       &kp W       &kp E       &kp R       &kp T       &kp Y       &kp U       &kp I       &kp O       &kp P       &none
-&kp LCTRL   &kp A       &kp S       &kp D       &kp F       &kp G       &kp H       &kp J       &kp K       &kp L       &kp SEMI    &kp SQT
-&kp LSHIFT  &kp Z       &kp X       &kp C       &kp V       &kp B       &kp N       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp RSHIFT
-&none       &none       &none       &kp BSPC    &kp SPACE   &none       &to 0       &none       &none       &none
             >;
         };
     };
