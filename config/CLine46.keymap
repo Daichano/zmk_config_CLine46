@@ -6,7 +6,7 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
-// lea (tomori-k/zmk-config-broccoli) のデフォルトキーマップを、CLine46の同じ位置に写した版。
+// lea (tomori-k/zmk-config-broccoli) のデフォルトキーマップを、CLine46の同じ位置に写した版。記号はOSの配列がUS前提。
 // leaに無い位置(上段の外側と余る親指)は空き(&none)。
 
 / {
