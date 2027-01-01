@@ -75,7 +75,7 @@
         <&zip_temp_layer 2 1000>;
 
     scroller {
-        layers = <5>;
+        layers = <6>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
             <&zip_xy_to_scroll_mapper>,
@@ -84,7 +84,7 @@
     };
 
     speed_boost {
-        layers = <6>;
+        layers = <7>;
         input-processors =
             <&mouse_runtime_input_processor>,
             <&zip_xy_scaler 3 1>,
@@ -99,9 +99,15 @@
  * =============================== */
 
 &zip_temp_layer {
+    // 最後のキー入力から300ms以内はボールが動いてもマウス層に入らない
+    require-prior-idle-ms = <300>;
     excluded-positions = <
+        12  // Ctrl（Ctrl+クリック用）
+        18  // H（戻る）
         19  // J（左クリック）
-        20  // K（スクロール軸）
+        20  // K（中クリック）
         21  // L（右クリック）
+        22  // ;（進む）
+        24  // Shift（Shift+クリック用）
     >;
 };

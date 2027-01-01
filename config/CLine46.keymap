@@ -7,23 +7,14 @@
 #include <dt-bindings/zmk/pointing.h>
 #include <private_macros.dtsi>
 
-&mt {
-    flavor = "balanced";
-    quick-tap-ms = <0>;
-};
 
 / {
-    combos {
-        compatible = "zmk,combos";
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
 
-        tab {
-            bindings = <&kp TAB>;
-            key-positions = <11 12>;
-        };
-
-        shift_tab {
-            bindings = <&kp LS(TAB)>;
-            key-positions = <12 13>;
+        system {
+            if-layers = <5 4>;
+            then-layer = <8>;
         };
     };
 
@@ -67,6 +58,15 @@
     };
 
     behaviors {
+        lt_nav: lt_nav {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LT_NAV";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&kp>;
+        };
+
         lt_to_layer_0: lt_to_layer_0 {
             compatible = "zmk,behavior-hold-tap";
             label = "LAYER_TAP_TO_0";
@@ -89,66 +89,93 @@
     keymap {
         compatible = "zmk,keymap";
 
+        // 0
         windows_layer {
             bindings = <
-&kp TAB     &kp Q    &kp W     &kp E     &kp R        &kp T                                                  &kp Y     &kp U  &kp I      &kp O        &p_speed 6 P  &mo 5
-&kp LCTRL   &kp A    &kp S     &kp D     &kp F        &kp G                                                  &kp H     &kp J  &kp K      &kp L        &kp MINUS     &kp RET
-&kp LSHIFT  &kp Z    &kp X     &kp C     &kp V        &kp B                                                  &kp N     &kp M  &kp COMMA  &kp DOT      &kp QUESTION  &kp EXCLAMATION
-            &kp ESC  &kp LGUI  &kp LALT  &lt 2 LANG2  &lt 3 SPACE  &kp INT_HENKAN    &lt_to_layer_0 4 LANG1  &kp BSPC                    &ss_windows  &kp DEL
+&kp TAB     &kp Q    &kp W     &kp E     &kp R         &kp T                                                  &kp Y     &kp U  &kp I      &kp O        &p_speed 7 P  &mo 6
+&kp LCTRL   &kp A    &kp S     &kp D     &kp F         &kp G                                                  &kp H     &kp J  &kp K      &kp L        &kp MINUS     &kp RET
+&kp LSHIFT  &kp Z    &kp X     &kp C     &kp V         &kp B                                                  &kp N     &kp M  &kp COMMA  &kp DOT      &kp QUESTION  &kp EXCLAMATION
+            &kp ESC  &kp LGUI  &kp LALT  &lt_nav 5 LANG2  &lt 3 SPACE  &kp INT_HENKAN    &lt_to_layer_0 4 LANG1  &kp BSPC                    &ss_windows  &kp DEL
             >;
         };
 
+        // 1
         mac_layer {
             bindings = <
-&kp TAB           &kp Q       &kp W         &kp E             &kp R             &kp T                                 &kp Y          &kp U  &kp I      &kp O       &p_speed 6 P  &mo 5
-&kp LEFT_COMMAND  &kp A       &kp S         &kp D             &kp F             &kp G                                 &kp H          &kp J  &kp K      &kp L       &kp MINUS     &kp ENTER
-&kp LEFT_SHIFT    &kp Z       &kp X         &kp C             &kp V             &kp B                                 &kp N          &kp M  &kp COMMA  &kp PERIOD  &kp QUESTION  &kp EXCLAMATION
-                  &kp ESCAPE  &kp LEFT_ALT  &kp LEFT_COMMAND  &lt 2 LANGUAGE_2  &lt 3 SPACE  &kp INT4    &lt 4 LANG1  &kp BACKSPACE                    &ss_mac     &kp DELETE
+&kp TAB           &kp Q       &kp W         &kp E             &kp R                &kp T                                 &kp Y          &kp U  &kp I      &kp O       &p_speed 7 P  &mo 6
+&kp LEFT_COMMAND  &kp A       &kp S         &kp D             &kp F                &kp G                                 &kp H          &kp J  &kp K      &kp L       &kp MINUS     &kp ENTER
+&kp LEFT_SHIFT    &kp Z       &kp X         &kp C             &kp V                &kp B                                 &kp N          &kp M  &kp COMMA  &kp PERIOD  &kp QUESTION  &kp EXCLAMATION
+                  &kp ESCAPE  &kp LEFT_ALT  &kp LEFT_COMMAND  &lt_nav 5 LANGUAGE_2  &lt 3 SPACE  &kp INT4    &lt 4 LANG1  &kp BACKSPACE                    &ss_mac     &kp DELETE
             >;
         };
 
+        // 2: auto mouse layer (ball movement). Clicks only.
         MOUSE {
             bindings = <
-&trans  &trans  &kp F7        &kp F8  &kp F9  &kp F10                    &kp LC(Y)  &kp LC(C)       &kp LC(V)       &kp LC(X)        &kp LC(P)  &trans
-&trans  &trans  &kp F4        &kp F5  &kp F6  &kp F11                    &kp LC(Z)  &mkp MB1        &kp UP_ARROW    &mkp MB2         &kp LC(F)  &kp RETURN
-&trans  &trans  &kp F1        &kp F2  &kp F3  &kp F12                    &kp LC(A)  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &trans     &trans
-        &trans  &kp LEFT_WIN  &trans  &trans  &trans   &trans    &trans  &kp BSPC                                   &kp HOME         &kp END
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans    &trans    &trans    &trans    &trans    &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &mkp MB4  &mkp MB1  &mkp MB3  &mkp MB2  &mkp MB5  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans    &trans    &trans    &trans    &trans    &trans
+        &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                                  &trans    &trans
             >;
         };
 
+        // 3: symbols (hold SPACE)
         layer_symbol {
             bindings = <
-&trans          &trans  &kp APOS  &kp LPAR   &kp RPAR   &trans                    &kp LEFT_BRACE  &kp RIGHT_BRACE  &kp AT_SIGN  &email_macro   &email_macro2   &trans
-&trans          &trans  &kp DLLR  &kp PRCNT  &kp AMPS   &trans                    &kp LBKT        &kp RBKT         &kp SEMI     &kp COLON      &kp PIPE        &kp RETURN
-&kp LEFT_SHIFT  &trans  &kp EXCL  &kp DQT    &kp POUND  &trans                    &kp LS(LBKT)    &kp LS(RBKT)     &kp FSLH     &kp BACKSLASH  &kp UNDERSCORE  &trans
-                &trans  &trans    &trans     &trans     &trans  &trans    &trans  &trans                                        &trans         &trans
+&trans   &kp TILDE  &kp SQT   &kp DQT   &kp GRAVE  &kp CARET                  &kp LBKT  &kp RBKT  &kp AT_SIGN  &email_macro  &none     &trans
+&trans   &kp HASH   &kp DLLR  &kp PRCNT &kp AMPS   &kp PIPE                   &kp LPAR  &kp RPAR  &kp SEMI     &kp COLON     &kp UNDER &kp RETURN
+&kp LSHFT &kp BSLH  &kp PLUS  &kp STAR  &kp FSLH   &kp EQUAL                  &kp LBRC  &kp RBRC  &kp LT       &kp GT        &trans    &trans
+          &trans    &trans    &trans    &trans     &trans  &trans    &trans   &trans                                         &trans    &trans
             >;
         };
 
+        // 4: numbers and F keys (hold LANG1)
         layer_number {
             bindings = <
-&kp CARET  &kp EQUAL     &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp LC(SEMI)                        &trans  &trans  &trans  &trans  &trans  &trans
-&kp MINUS  &kp PLUS      &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp LC(LS(SEMI))                    &trans  &trans  &trans  &trans  &trans  &kp ENTER
-&kp SLASH  &kp ASTERISK  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp COLON                           &trans  &trans  &trans  &trans  &trans  &trans
-           &kp ESC       &kp NUMBER_0  &kp DOT       &trans        &kp SPACE  &kp BACKSPACE    &trans  &trans                  &trans  &trans
+&trans  &kp F1   &kp F2   &kp F3     &kp F4    &kp F5                     &kp F6        &kp F7            &kp F8     &kp F9   &kp F10   &trans
+&trans  &kp N1   &kp N2   &kp N3     &kp N4    &kp N5                     &kp N6        &kp N7            &kp N8     &kp N9   &kp N0    &kp ENTER
+&trans  &kp F11  &kp F12  &kp MINUS  &kp PLUS  &kp EQUAL                  &kp LC(SEMI)  &kp LC(LS(SEMI))  &kp COMMA  &kp DOT  &kp FSLH  &kp STAR
+        &trans   &trans   &trans     &trans    &trans  &trans    &trans   &trans                                           &trans    &trans
             >;
         };
 
+        // 5: navigation (hold LANG2)
+        layer_nav {
+            bindings = <
+&trans  &trans    &trans    &trans      &trans     &trans                    &trans      &trans      &trans      &trans       &trans   &trans
+&trans  &kp LGUI  &kp LALT  &kp LSHIFT  &kp LCTRL  &trans                    &kp PG_UP   &kp HOME    &kp UP      &kp END      &kp DEL  &kp RET
+&trans  &trans    &trans    &trans      &trans     &trans                    &kp PG_DN   &kp LEFT    &kp DOWN    &kp RIGHT    &trans   &trans
+        &trans    &trans    &trans      &trans     &trans  &trans    &trans  &trans                                           &trans   &trans
+            >;
+        };
+
+        // 6: scroll (hold top-right key)
         SCROLL {
             bindings = <
-&bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans                            &trans  &trans  &trans  &trans  &kp LCTRL  &trans
-&bt_windows   &bt_mac         &trans        &trans        &trans        &trans                            &trans  &trans  &trans  &trans  &trans  &trans
-&bt BT_CLR    &bt BT_CLR_ALL  &trans        &trans        &trans        &trans                            &trans  &trans  &trans  &trans  &trans  &trans
-              &trans          &trans        &trans        &trans        &trans  &trans    &studio_unlock  &trans                  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &kp LCTRL  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans     &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans     &trans
+        &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                          &trans     &trans
             >;
         };
 
-        layer_6 {
+        // 7: pointer speed boost (hold P)
+        layer_speed {
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
         &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                  &trans  &trans
+            >;
+        };
+
+        // 8: system (hold LANG2 + LANG1)
+        layer_system {
+            bindings = <
+&trans  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                    &studio_unlock  &trans  &trans  &trans  &trans  &trans
+&trans  &bt_windows   &bt_mac         &trans        &trans        &trans                          &trans          &trans  &trans  &trans  &trans  &trans
+&trans  &bt BT_CLR    &bt BT_CLR_ALL  &trans        &trans        &trans                          &trans          &trans  &trans  &trans  &trans  &trans
+        &trans        &trans          &trans        &trans        &trans  &trans    &trans        &trans                                  &trans  &trans
             >;
         };
     };
